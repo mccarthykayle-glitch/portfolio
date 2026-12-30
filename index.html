@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kayle McCarthy portfolio</title>
+<meta name="description" content="Personal portfolio website of Kayle McCarthy, looking for a cloud or IT support internship in Cape Town, with data analysis experience. Shows web app projects, data analysis experience, skills, AWS training badges and Cisco course certificates, with links to LinkedIn, Credly and YouTube. Opens on an illustration of Table Mountain over the bay. Also called an online CV or resume site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0d1a24);--ink:light-dark(#10222e,#eaf3f6);--soft:light-dark(#43565f,#a9bdc7);
+--line:light-dark(#c9d6db,#2b414f);--sea:light-dark(#0b5570,#0a3d52);--pink:light-dark(#c81e55,#ff7ea3);
+--sand:light-dark(#f9dfc4,#1b2c38);
+--sky1:light-dark(#9fd6e6,#0b1b33);--sky2:light-dark(#fde6cf,#3b4a75);--far:light-dark(#8fb2c6,#2b3d5f);
+--rock:light-dark(#4d7489,#1c2f47);--shade:light-dark(#365a70,#14243a);--lit:light-dark(#7d9fae,#2c4560);
+--foot:light-dark(#2c5a5c,#0f2230);--sun:light-dark(#fff6e2,#f3efe0);--cloud:light-dark(#fff,#8d9cbd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding-inline:max(5vw,18px)}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}ul{padding:0;list-style:none}
+h1{font-size:clamp(42px,7vw,76px);line-height:1;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin-bottom:clamp(24px,3vw,40px);text-wrap:balance}
+h3{font-size:23px;line-height:1.2;letter-spacing:-.01em}
+p{max-width:64ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+section{padding-block:clamp(52px,7vw,96px)}
+img{display:block;width:100%;height:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;background:light-dark(#c81e55,#ff7ea3);color:light-dark(#fff,#2a0615)}
+.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+.hero{background:linear-gradient(var(--sky1),var(--sky2) 78%);padding:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding-block:12px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav a:first-child{font-weight:700;margin-right:auto}
+.intro{padding-block:clamp(28px,5vw,64px) 0;position:relative}
+.intro p{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:38em;margin-top:18px}
+.hero svg{display:block;width:100%;height:clamp(270px,36vw,470px);margin-top:-10px}
+
+.app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.app+.app{margin-top:clamp(48px,6vw,80px);grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.app+.app figure{order:2}
+.app img{border-radius:10px;box-shadow:0 0 0 1px var(--line),0 18px 40px -18px #0006}
+.app p{margin-top:12px}
+.app ul{margin-top:16px;border-top:1px solid var(--line)}
+.app li{padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.note{color:var(--soft);font-size:15px}
+
+.sea{background:var(--sea);color:#fff}
+.sea .lead{font-size:clamp(18px,2vw,21px);margin-bottom:36px}
+.fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:2px solid #ffffff73;padding-top:24px}
+.fig dt{font-size:clamp(34px,5vw,60px);font-weight:700;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.fig dd{margin-top:12px;max-width:30ch}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:52px}
+.more p{margin-top:6px;color:#e2f0f4}.more h3{font-size:20px}
+
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}
+.sk li{padding:10px 0;border-top:1px solid var(--line)}
+.sk h3{margin-bottom:14px}
+
+.sand{background:var(--sand)}
+.cred{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px}
+.cred li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:14px 0;border-top:1px solid light-dark(#d9b690,#3a5060)}
+.cred b{font-weight:600}.cred time{white-space:nowrap}
+.cred span{grid-column:1/-1;color:light-dark(#54493d,#b5c6cf);font-size:15.5px}
+.cred h3{margin-bottom:14px}
+.vid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-top:52px;padding:22px;border-radius:12px;background:var(--sea);color:#fff;text-decoration:none}
+.vid svg{width:76px;height:76px}.vid strong{display:block;font-size:22px;line-height:1.2}.vid:hover strong{text-decoration:underline}
+
+footer{padding-block:clamp(52px,7vw,90px)}
+footer h2{margin-bottom:12px}
+footer .note{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);max-width:none}
+@media(max-width:760px){
+.app,.app+.app,.more,.cred{grid-template-columns:minmax(0,1fr)}.app+.app figure{order:0}
+.sk{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+nav{gap:0 clamp(10px,3.4vw,18px)}nav a{font-size:clamp(14.5px,4vw,17px)}nav a:first-child{width:100%}}
+@media(max-width:520px){.fig,.sk{grid-template-columns:minmax(0,1fr)}.fig div+div{border-top:1px solid #ffffff40;padding-top:22px}.vid svg{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero">
+<div class="w">
+<nav aria-label="Main"><a href="#top" id="top">Kayle McCarthy</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#contact">Contact</a></nav>
+<div class="intro"><h1>Kayle McCarthy</h1>
+<p>Looking for a cloud or IT support internship in Cape Town. I've trained in AWS cloud and AI and in Cisco networking, I build web apps that help people practise and learn, and I bring hands-on data analysis experience from Capaciti.</p>
+<div class="btns"><a class="btn" href="#projects">See my projects</a><a class="btn alt" href="https://www.linkedin.com/in/kayle-matthew-mccarthy-b662281aa/">LinkedIn</a></div></div>
+</div>
+<svg viewBox="0 0 1440 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Table Mountain, Devil's Peak and Lion's Head seen across Table Bay">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="light-dark(#3a93a8,#12465c)"/><stop offset="1" stop-color="light-dark(#0b5570,#0a3d52)"/></linearGradient>
+<clipPath id="m"><path d="M425 345 C455 300 478 262 498 214 L512 168 L540 158 L700 154 L905 160 L934 172 L948 216 C972 268 1000 306 1040 345Z"/></clipPath></defs>
+<circle cx="1150" cy="92" r="46" style="fill:var(--sun)"/>
+<path style="fill:var(--far)" d="M0 345 V268 C90 240 150 262 230 236 C320 212 380 262 470 250 L980 250 C1090 262 1180 226 1270 244 C1350 256 1400 234 1440 240 V345Z"/>
+<path style="fill:var(--rock)" d="M150 345 C220 312 270 262 312 204 C328 180 340 150 356 136 C374 150 384 186 408 216 C440 256 480 300 540 345Z"/>
+<path style="fill:var(--shade)" d="M356 136 C374 150 384 186 408 216 C440 256 480 300 540 345 H398 C402 290 352 236 366 196Z"/>
+<g clip-path="url(#m)"><path style="fill:var(--rock)" d="M400 130H1060V350H400Z"/>
+<path style="fill:var(--lit)" d="M500 150H940V178C880 186 850 174 800 184 C740 194 700 176 640 186 C590 194 550 180 500 190Z"/>
+<path style="fill:var(--shade)" d="M560 184 L578 184 L604 262 L570 300 L556 240Z M668 184 L682 182 L708 250 L690 312 L664 250Z M742 186 L770 184 L762 246 L780 318 L738 270Z M838 182 L852 182 L872 244 L858 300 L832 248Z M916 160 L960 160 L1050 350 L968 350 C968 290 926 240 916 160Z"/></g>
+<path style="fill:var(--rock)" d="M960 345 C1010 326 1048 290 1072 244 C1082 222 1090 196 1106 188 C1124 194 1130 222 1144 246 C1172 288 1220 296 1290 302 C1340 306 1380 326 1420 345Z"/>
+<path style="fill:var(--shade)" d="M1106 188 C1124 194 1130 222 1144 246 C1172 288 1220 296 1290 302 C1340 306 1380 326 1420 345 H1160 C1150 300 1104 262 1112 226Z"/>
+<path style="fill:var(--cloud)" opacity=".9" d="M508 164 C520 142 560 148 590 144 C630 132 680 146 730 140 C790 130 850 146 900 148 C930 150 950 164 944 180 C930 186 922 172 900 172 C850 170 820 178 780 168 C730 162 690 174 640 168 C590 164 560 176 530 176 C518 176 506 174 508 164Z"/>
+<path style="fill:var(--foot)" d="M0 350 V322 C140 306 260 326 400 312 C560 298 700 322 860 310 C1010 300 1180 324 1440 308 V350Z"/>
+<g id="town"></g>
+<path fill="url(#s)" d="M0 346H1440V470H0Z"/>
+<g fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="3" stroke-linecap="round"><path d="M90 380h120M300 400h70M520 376h150M760 408h110M930 382h90M1120 402h140M1300 374h70M180 432h90M620 440h130M1010 438h80"/></g>
+<g transform="translate(850 350)"><path fill="#fff" d="M2 34 L2 -36 L-32 34Z"/><path fill="light-dark(#c81e55,#ff7ea3)" d="M9 34 L9 -24 L34 34Z"/><path fill="light-dark(#10222e,#eaf3f6)" d="M-40 40H46L32 56H-26Z"/></g>
+</svg>
+</header>
+<main>
+<section id="projects"><div class="w"><h2>Two apps I built in Lovable</h2>
+<article class="app"><figure><img src="fifteen-minute-fix.jpg" width="1200" height="750" alt="Fifteen Minute Fix home screen with a large 15:00 timer and a Start a drill button"></figure>
+<div><h3>Fifteen Minute Fix</h3><p>A practice app for staying calm while fixing IT problems. It gives you a random incident and a 15&#8209;minute countdown, then asks what worked and what didn't.</p>
+<ul><li>Drill history with time taken, notes and a calm rating</li><li>Weekly review with a calm trend and recurring challenges</li><li>AI-written reflections and practice scenarios tailored to each week</li></ul>
+<div class="btns"><a class="btn" href="https://fifteen-minute-fix.lovable.app">Open the app</a></div></div></article>
+<article class="app"><figure><img src="late-bloom.jpg" width="1200" height="750" alt="Late Bloom home screen reading Hello. We're glad you're here."></figure>
+<div><h3>Late Bloom</h3><p>A calm life-skills app for adults who found out about their ADHD, autism, dyslexia or learning difference later in life.</p>
+<ul><li>12 short lessons on organisation, money, health and relationships</li><li>Progress tracking across lessons</li><li>An AI helper that suggests one gentle next step</li></ul>
+<p class="note">In development, not yet public.</p></div></article>
+</div></section>
+
+<section id="experience" class="sea"><div class="w"><h2>Data work at Capaciti</h2>
+<p class="lead">Junior data analyst at the tech career accelerator in Cape Town, December 2024 to September 2025. I analysed national university enrolment and funding data from 2009 to 2016 in Excel and SQL.</p>
+<dl class="fig"><div><dt>40%</dt><dd>better data visibility and reporting efficiency from interactive Power BI dashboards</dd></div><div><dt>25%</dt><dd>fewer data errors after cleaning and standardising large multi-source datasets</dd></div><div><dt>30%</dt><dd>higher reporting accuracy, at best, from data quality and governance work</dd></div></dl>
+<div class="more"><div><h3>University funding dashboard</h3><p>A Power BI report comparing university funding with graduation outcomes. The findings showed funding disparities and supported policy recommendations.</p></div>
+<div><h3>Business plan dashboard</h3><p>A Power BI view of a business plan, adopted for internal use.</p></div>
+<div><h3>AI chatbot prototype</h3><p>A design for asking questions of data in everyday language.</p></div>
+<div><h3>“What is data analysis?”</h3><p>A presentation explaining analytics to a non-technical audience.</p></div></div>
+</div></section>
+
+<section id="skills"><div class="w"><h2>What I work with</h2><div class="sk">
+<div><h3>Tools</h3><ul><li>Power BI dashboards</li><li>SQL and query optimisation</li><li>Python with Pandas and NumPy</li><li>Excel pivot tables, lookups and macros</li><li>Jupyter Notebooks</li></ul></div>
+<div><h3>Data</h3><ul><li>Cleaning and transformation</li><li>ETL processes</li><li>Statistical analysis and modelling</li><li>Data governance and quality</li><li>Visualisation and storytelling</li></ul></div>
+<div><h3>Working with people</h3><ul><li>Stakeholder communication</li><li>Project coordination</li><li>Business intelligence reporting</li><li>Process documentation</li><li>English and Afrikaans</li></ul></div>
+</div></div></section>
+
+<section id="training" class="sand"><div class="w"><h2>Training in cloud, AI and networking</h2><div class="cred">
+<div><h3>Amazon Web Services</h3><ul><li><b>AI Practitioner: Foundational</b><time datetime="2026-06-26">26 Jun 2026</time><span>AWS Skills Center training badge. Artificial intelligence, Amazon SageMaker</span></li>
+<li><b>Cloud Practitioner: Foundations</b><time datetime="2026-06-03">3 Jun 2026</time><span>AWS Skills Center training badge. Cloud computing, services and infrastructure</span></li></ul>
+<div class="btns"><a class="btn alt" href="https://www.credly.com/users/kayle-mccarthy.d97ab0d7">View badges on Credly</a></div></div>
+<div><h3>Cisco Networking Academy</h3><ul><li><b>CCNAv7: Enterprise Networking, Security, and Automation</b><time datetime="2023-11-23">23 Nov 2023</time></li><li><b>CCNAv7: Switching, Routing, and Wireless Essentials</b><time datetime="2023-11-23">23 Nov 2023</time></li><li><b>CCNAv7: Introduction to Networks</b><time datetime="2023-11-16">16 Nov 2023</time></li><li><b>IT Essentials</b><time datetime="2023-11-23">23 Nov 2023</time><span>All four courses completed at College of Cape Town</span></li></ul></div>
+</div>
+<p style="margin-top:36px"><b>School:</b> National Senior Certificate (Grade 12), College of Cape Town Citi Campus, 2021</p>
+<a class="vid" href="https://youtu.be/8hSHuJOZ2AE"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#fff"/><path fill="#c81e55" d="M30 22 L56 38 L30 54Z"/></svg><span><strong>Watch my video</strong>Opens on YouTube</span></a>
+</div></section>
+</main>
+<footer id="contact"><div class="w"><h2>Get in touch</h2><p>The best place to reach me is LinkedIn. References are available on request.</p>
+<div class="btns"><a class="btn" href="https://www.linkedin.com/in/kayle-matthew-mccarthy-b662281aa/">Message me on LinkedIn</a></div>
+<p class="note">Kayle Matthew McCarthy, Cape Town, Western Cape</p></div></footer>
+<script>{
+let h='',x=20,i=0;const c=['light-dark(#f7efe2,#22384a)','light-dark(#e9d3b6,#1b2f40)','light-dark(#d5e3e6,#294256)'];
+while(x<1420){const w=14+(i*17)%22,t=10+(i*29)%(x>420&&x<1000?40:18);h+=`<rect x="${x}" y="${346-t}" width="${w}" height="${t}" fill="${c[i%3]}"/><rect x="${x+w/2-2}" y="${350-t}" width="4" height="4" fill="light-dark(#4d7489,#ffd98a)"/>`;x+=w+(i*7)%11;i++}
+document.getElementById('town').innerHTML=h}</script>
+</body></html>
