@@ -10,6 +10,8 @@ This notice does not limit rights that the law gives you, or the rights that
 GitHub's Terms of Service give GitHub and its users, such as viewing and
 forking a public repository on GitHub.
 
+The payment queue app has its own notice: see LICENSE-payment-app.md.
+
 Third-party parts keep their own licences and are not covered by this notice.
 They include the Schibsted Grotesk font in index.html, and the fonts and
 JavaScript libraries (such as React) built into late-bloom.html.
