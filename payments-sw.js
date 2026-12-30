@@ -1,5 +1,5 @@
 // Lets the payment app open without internet. It never stores anything from GitHub's API.
-const NAME = 'payments-1', FILES = ['payments.html', 'payments.webmanifest', 'payments-180.png', 'payments-192.png', 'payments-512.png'];
+const NAME = 'payments-2', FILES = ['payments.html', 'payments.js', 'payments.webmanifest', 'payments-180.png', 'payments-192.png', 'payments-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('payments-') && k !== NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
