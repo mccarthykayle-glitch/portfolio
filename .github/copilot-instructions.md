@@ -11,6 +11,7 @@ This repository is Kayle McCarthy's personal portfolio website: one static page,
 - `kayle-mccarthy-cv.pdf`: the CV that the site links to. Keep its facts in step with the page.
 - `.github/workflows/publish.yml`: checks links, then publishes to GitHub Pages on every commit to `main`.
 - `.github/check_site.py`: stops the publish if a section link or linked file is missing.
+- `.github/check_links.py`: reports broken links on every page, including links to other sites. `.github/workflows/links.yml` runs it on pull requests and every Monday.
 
 There is no framework, package manager, build step or test suite. Do not add one unless asked.
 
