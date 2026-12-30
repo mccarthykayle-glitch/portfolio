@@ -1,6 +1,6 @@
 # Kayle McCarthy portfolio
 
-A one-page portfolio website in plain HTML and CSS, with no build step.
+A one-page portfolio website in a single file, `index.html`. The styles, font and images are all inside it, so it works offline and has no build step.
 
 ## View it
 

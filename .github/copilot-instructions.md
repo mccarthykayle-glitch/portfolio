@@ -4,8 +4,8 @@ This repository is Kayle McCarthy's personal portfolio website: one static page.
 
 ## Layout
 
-- `index.html`: the whole site. The CSS is in the `<style>` block and a short script at the end draws the town in the hero illustration.
-- `fifteen-minute-fix.jpg`, `late-bloom.jpg`: project screenshots, 1200 x 750.
+- `index.html`: the whole site in one self-contained file. The CSS is in the `<style>` block and a short script at the end draws the town in the hero illustration.
+- The two project screenshots (JPEG, 1200 x 750) and the font (WOFF2) are embedded as long base64 `data:` strings. Never edit, shorten or reformat those strings. To replace an image, encode the new file with a script.
 
 There is no framework, package manager, build step or test suite. Do not add one unless asked.
 
@@ -20,7 +20,7 @@ There is no framework, package manager, build step or test suite. Do not add one
 - Reuse the existing classes: `.w` (page width), `.btn` and `.btn.alt` (buttons), `.app` (project), `.sk` (skills), `.cred` (training).
 - Layout breakpoints are 760px and 520px.
 - Keep semantic HTML, `alt` text on images, visible keyboard focus and the reduced-motion rule.
-- Keep image and page links relative, so the site works from any folder.
+- Keep the site in one file: embed new images as `data:` URIs and do not load external fonts, styles or scripts.
 
 ## Content rules
 
