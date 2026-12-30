@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Copyright (c) 2026-2027 Kayle McCarthy. All rights reserved. See LICENSE. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Payment queue</title>
 <meta name="description" content="A small app that tracks money people owe you, writes the payment message and shows what is late.">
@@ -60,7 +61,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 </section></div></main>
 <script>{
 const OWNER='mccarthykayle-glitch',API=`https://api.github.com/repos/${OWNER}/payment-queue/issues`,BOT='github-actions[bot]';
-const DEMO=location.search=='?demo';   // the demo page: pretend payments only, never the key
+const DEMO=location.search=='?demo'||self!==top;   // the demo page, or inside any other page: pretend payments only, never the key
 const $=i=>document.getElementById(i);
 const box=(s,k,v)=>{try{return v===undefined?s.getItem(k):v===null?s.removeItem(k):s.setItem(k,v)}catch{return null}};
 const load=k=>box(localStorage,k),save=(k,v)=>box(localStorage,k,v);

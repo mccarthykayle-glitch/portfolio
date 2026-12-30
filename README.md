@@ -19,3 +19,7 @@ Copilot reads `.github/copilot-instructions.md` for how the site is built and wh
 ## Publish it
 
 Every commit to `main` is checked and published to https://mccarthykayle-glitch.github.io/portfolio/ by GitHub Actions. This needs a public repository, with **Settings > Pages > Source** set to **GitHub Actions**.
+
+## Copyright
+
+© 2026-2027 Kayle McCarthy. All rights reserved. This code is public to view, not open source: see [LICENSE](LICENSE).
