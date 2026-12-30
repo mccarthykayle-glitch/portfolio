@@ -1,0 +1,37 @@
+{
+ "name": "Payment queue",
+ "short_name": "Payments",
+ "description": "Track money people owe you",
+ "id": "payments.html",
+ "start_url": "payments.html",
+ "scope": "payments.html",
+ "display": "standalone",
+ "background_color": "#ffe3dc",
+ "theme_color": "#0d5c64",
+ "icons": [
+  {
+   "src": "payments-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "payments-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "payments-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "payments-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

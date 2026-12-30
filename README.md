@@ -14,7 +14,7 @@ Copilot reads `.github/copilot-instructions.md` for how the site is built and wh
 
 ## Payment queue app
 
-`payments.html` is a separate small app at https://mccarthykayle-glitch.github.io/portfolio/payments.html. It starts with pretend payments. With a GitHub key it shows the owner's private payment-queue repository. The key stays in the browser and must never be added to this repository.
+`payments.html` is a separate small app at https://mccarthykayle-glitch.github.io/portfolio/payments.html. It starts with pretend payments. With a GitHub key it shows the owner's private payment-queue repository. The key stays in the browser and must never be added to this repository. It can be installed on phones and computers (`payments.webmanifest`, `payments-sw.js` and the `payments-*.png` icons), and `payments-demo.html` shows it in a phone screen with install steps.
 
 ## Publish it
 

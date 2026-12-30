@@ -4,7 +4,8 @@
 <meta name="description" content="A small app that tracks money people owe you, writes the payment message and shows what is late.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; img-src data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="manifest" href="payments.webmanifest"><link rel="apple-touch-icon" href="payments-180.png"><meta name="apple-mobile-web-app-title" content="Payments"><meta name="theme-color" content="#0d5c64">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d5c64'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f3,#2a201c);--ink:light-dark(#1a1817,#f7e9e4);--teal:light-dark(#0d5c64,#6fd0d8);--on:light-dark(#fff,#10282b);--red:light-dark(#990f3d,#ff9bb7);--line:light-dark(#d9b3a9,#57443d);--band:light-dark(#0d5c64,#0b3d43)}
@@ -35,7 +36,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 @media(max-width:760px){main .w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.band dl{grid-template-columns:1fr 1fr}.band dl div:first-child{grid-column:1/-1}}
 </style></head><body>
-<header><div class="w"><h1>Payment queue</h1><span class="mode" id="mode"></span></div></header>
+<header><div class="w"><h1>Payment queue</h1><span class="mode" id="mode"></span><button id="install" hidden>Install app</button></div></header>
 <div class="band"><div class="w"><dl><div><dt>Waiting</dt><dd id="tw"></dd></div><div><dt>Overdue</dt><dd id="to"></dd></div><div><dt>Paid</dt><dd id="tp"></dd></div></dl></div></div>
 <main><div class="w">
 <section><h2>Add a payment</h2><form id="add">
@@ -54,11 +55,12 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <label>GitHub key<input id="key" type="password" autocomplete="off" spellcheck="false"></label>
 <label class="c"><input type="checkbox" id="keep">Stay connected on this device. Only tick this on your own device.</label>
 <p>The key goes only to GitHub. Never paste it in a chat, an issue or an email.</p><button id="join">Connect</button></div>
-<div id="on" hidden><p>This app reads and changes the payments in your private repository. GitHub commits each change within about a minute.</p><div class="b"><button id="re" class="alt">Refresh</button><button id="leave" class="alt">Disconnect and forget key</button></div></div></details>
+<p><a href="payments-demo.html">See how to install this app on your phone or computer</a></p><div id="on" hidden><p>This app reads and changes the payments in your private repository. GitHub commits each change within about a minute.</p><div class="b"><button id="re" class="alt">Refresh</button><button id="leave" class="alt">Disconnect and forget key</button></div></div></details>
 <button id="reset" class="alt" style="margin-top:12px">Reset practice payments</button>
 </section></div></main>
 <script>{
 const OWNER='mccarthykayle-glitch',API=`https://api.github.com/repos/${OWNER}/payment-queue/issues`,BOT='github-actions[bot]';
+const DEMO=location.search=='?demo';   // the demo page: pretend payments only, never the key
 const $=i=>document.getElementById(i);
 const box=(s,k,v)=>{try{return v===undefined?s.getItem(k):v===null?s.removeItem(k):s.setItem(k,v)}catch{return null}};
 const load=k=>box(localStorage,k),save=(k,v)=>box(localStorage,k,v);
@@ -79,9 +81,10 @@ const parse=i=>{const f={},s=(i.body||'').replace(/\r/g,'').split(/^### +(.+?) *
  const a=(f.amount||'').replace(/^(ZAR|R)|\s/gi,'').replace(/,(?=\d{3}(\D|$))/g,'').replace(',','.');
  if(!f.who||!(a>0)||!/^\d{4}-\d\d-\d\d$/.test(f['due date']||''))return null;
  return{id:i.number,url:i.html_url,who:f.who,what:f['what is it for']||'',amount:Number(a).toFixed(2),currency:/rand/i.test(f.currency)?'ZAR':'USD',due:f['due date'],repeat:/month/i.test(f.repeat)?'monthly':'once',status:i.state=='open'?'waiting':i.state_reason=='completed'?'paid':'cancelled',closed:i.closed_at?iso(new Date(i.closed_at)):null}};
+const PRACTICE=DEMO?'pq-demo':'pq-practice';
 const local={
- list(){try{const l=JSON.parse(load('pq-practice'));if(Array.isArray(l))return l}catch{}return this.fresh()},
- put(l){save('pq-practice',JSON.stringify(l));return l},
+ list(){try{const l=JSON.parse(load(PRACTICE));if(Array.isArray(l))return l}catch{}return this.fresh()},
+ put(l){save(PRACTICE,JSON.stringify(l));return l},
  fresh(){return this.put([{id:1,who:'Sam (pretend)',what:'One IT lesson',amount:'25.00',currency:'USD',due:plus(-3),repeat:'once',status:'waiting'},{id:2,who:'Lerato (pretend)',what:'Monthly membership',amount:'10.00',currency:'USD',due:plus(5),repeat:'monthly',status:'waiting'},{id:3,who:'Corner Shop (pretend)',what:'Printer setup',amount:'450.00',currency:'ZAR',due:plus(-9),repeat:'once',status:'paid',closed:plus(-8)}])},
  async all(){return this.mem||(this.mem=this.list())},
  async add(p){const l=await this.all();l.push({...p,id:Math.max(0,...l.map(x=>x.id))+1,day:Number(p.due.slice(8)),status:'waiting'});this.put(l)},
@@ -125,6 +128,9 @@ $('leave').onclick=()=>{key=null;clearTimeout(timer);save('pq-key',null);box(ses
 $('re').onclick=()=>act(()=>{},'Up to date.');
 $('reset').onclick=()=>act(()=>{local.mem=local.fresh()},'Practice payments are back to the start.');
 $('mk').href='https://github.com/settings/personal-access-tokens/new?name=Payment+queue+app&description=Lets+the+payment+queue+app+read+and+change+payments&expires_in=90&issues=write';
-$('due').value=plus(7);$('pp').value=load('pq-paypal')||'';key=load('pq-key')||box(sessionStorage,'pq-key');
+$('due').value=plus(7);$('pp').value=load('pq-paypal')||'';key=DEMO?null:load('pq-key')||box(sessionStorage,'pq-key');$('cx').hidden=DEMO;
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(!DEMO){ask=e;$('install').hidden=false}});addEventListener('appinstalled',()=>{$('install').hidden=true});
+$('install').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('install').hidden=true};
+if(!DEMO&&'serviceWorker'in navigator)navigator.serviceWorker.register('payments-sw.js',{scope:'payments.html'}).catch(()=>{});
 show().catch(e=>{say(e.message,1);key=null;show()});
 }</script></body></html>

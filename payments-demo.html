@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment queue on your phone and computer</title>
+<meta name="description" content="Try the payment queue app in a phone screen and see how to install it on iPhone, Android, Windows, Mac and Linux.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="payments-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f7e9e4);--teal:light-dark(#0d5c64,#6fd0d8);--on:light-dark(#fff,#10282b);--red:light-dark(#990f3d,#ff9bb7);--line:light-dark(#d9b3a9,#57443d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:36px 16px;display:grid;grid-template-columns:1fr 390px;gap:56px;align-items:start}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 14px;text-wrap:balance}h2{font-size:21px;margin:24px 0 8px}p{margin:0 0 14px;max-width:60ch}a{color:var(--teal)}
+.go{display:inline-block;padding:11px 20px;background:var(--teal);color:var(--on);font-weight:600;text-decoration:none;border-radius:6px}
+.os{display:flex;flex-wrap:wrap;gap:8px}button{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:2px solid var(--teal);border-radius:6px;background:none;color:var(--teal);cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:var(--on)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+ol{margin:0;padding-left:22px;max-width:60ch;min-height:150px}li{padding:4px 0}
+.phone{border:12px solid #17191a;border-radius:46px;overflow:hidden;background:#17191a;height:760px;box-shadow:0 0 0 1px var(--line)}
+iframe{display:block;width:100%;height:100%;border:0;border-radius:34px}
+figure{margin:0}figcaption{font-size:15px;margin-top:10px;text-align:center}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}figure{max-width:390px;width:100%;margin:auto}}
+@media(max-width:440px){.phone{border-width:8px;height:680px}}
+</style></head><body><main>
+<section><h1>Your payment queue, on any phone or computer</h1>
+<p>Try it in the phone here. These are pretend payments, so press anything you like.</p>
+<p><a class="go" href="payments.html">Open the real app</a></p>
+<h2>Install it</h2><div class="os" id="os"></div>
+<ol id="steps" style="margin-top:16px"></ol>
+<p id="note"></p>
+<p>It is free and doesn't come from an app store. It opens without internet in practice mode, but your real payments need a connection.</p></section>
+<figure><div class="phone"><iframe src="payments.html?demo" title="Payment queue app demo with pretend payments"></iframe></div><figcaption>Working demo with pretend payments</figcaption></figure>
+</main><script>{
+const open=b=>`Open the real app with the button above, in ${b}.`;
+const OS={
+iPhone:[[open('Safari'),'Tap the Share button. If you don\u2019t see it, tap the three dots first.','Tap Add to Home Screen. You may need to scroll or tap More.','If you see Open as Web App, keep it on, then tap Add.'],'Connect to GitHub inside the installed app, because it does not share the key with Safari.'],
+Android:[[open('Chrome'),'Tap Install app at the top, if it shows. Otherwise tap the three dots.','Tap Add to home screen or Install app, then confirm.'],''],
+Windows:[[open('Edge or Chrome'),'Press Install app at the top, or the install icon at the right of the address bar.','Press Install. It opens in its own window and appears in the Start menu.'],''],
+Mac:[[open('Safari'),'In the menu bar, choose File, then Add to Dock.','Press Add. In Chrome or Edge, use the install icon in the address bar instead.'],'Add to Dock needs macOS Sonoma or later.'],
+Linux:[[open('Chrome'),'Press Install app at the top, or the install icon at the right of the address bar.','Press Install.'],'']};
+const $=i=>document.getElementById(i),u=navigator.userAgent;
+const pick=n=>{for(const b of $('os').children)b.setAttribute('aria-pressed',b.textContent==n);$('steps').replaceChildren(...OS[n][0].map(t=>{const l=document.createElement('li');l.textContent=t;return l}));$('note').textContent=OS[n][1]};
+$('os').append(...Object.keys(OS).map(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>pick(n);return b}));
+pick(/iPhone|iPad/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Linux/.test(u)?'Linux':'Windows');
+}</script></body></html>
