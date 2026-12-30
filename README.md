@@ -12,6 +12,10 @@ Open this repository in VS Code with GitHub Copilot turned on, then describe the
 
 Copilot reads `.github/copilot-instructions.md` for how the site is built and what it should not change.
 
+## Payment queue app
+
+`payments.html` is a separate small app at https://mccarthykayle-glitch.github.io/portfolio/payments.html. It starts with pretend payments. With a GitHub key it shows the owner's private payment-queue repository. The key stays in the browser and must never be added to this repository.
+
 ## Publish it
 
 Every commit to `main` is checked and published to https://mccarthykayle-glitch.github.io/portfolio/ by GitHub Actions. This needs a public repository, with **Settings > Pages > Source** set to **GitHub Actions**.
