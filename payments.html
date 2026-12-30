@@ -48,7 +48,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <button id="go">Add payment</button></form>
 <p id="msg" role="status"></p></section>
 <section><h2>Waiting</h2><ul id="waiting"></ul><h2>Paid</h2><ul id="paid"></ul>
-<details><summary>PayPal link</summary><label>Your PayPal.Me link<input id="pp" placeholder="https://paypal.me/yourname" autocomplete="off"></label><p style="margin-top:8px">It is added to messages for US dollar payments. PayPal does not take rand. The link is saved in this browser only.</p><button id="ppsave" class="alt">Save link</button></details>
+<details><summary>PayPal</summary><label>Your PayPal email or link<input id="pp" placeholder="you@example.com" autocomplete="off"></label><p style="margin-top:8px">It is added to messages for US dollar payments. PayPal does not take rand. It is saved in this browser only.</p><button id="ppsave" class="alt">Save</button></details>
 <details id="cx"><summary id="cxs">Connect to GitHub</summary>
 <div id="off"><p>Until you connect, the app is in practice mode with pretend payments. Connecting shows the real payments from your private <b>payment-queue</b> repository.</p>
 <ol><li><a id="mk" target="_blank" rel="noopener">Open GitHub's key page</a>.</li><li>Under <b>Repository access</b>, choose <b>Only select repositories</b>, then <b>payment-queue</b>.</li><li>Under <b>Permissions</b>, check that <b>Issues</b> is set to <b>Read and write</b>. Add nothing else.</li><li>Press <b>Generate token</b>, copy the key and paste it here.</li></ol>
@@ -71,9 +71,12 @@ const cents=a=>Math.round(a*100),cash=(c,k)=>{const[a,b]=(c/100).toFixed(2).spli
 const shown=p=>cash(cents(p.amount),p.currency);
 const PLAIN=/^[\p{L}\p{N}_ .,'&()\/+-]{1,60}$/u;
 const nextDue=(s,day)=>{let[y,m]=s.split('-').map(Number);if(++m>12){m=1;y++}return `${y}-${pad(m)}-${pad(Math.min(day,new Date(y,m,0).getDate()))}`};
-const paypal=()=>{const m=/^(?:https:\/\/)?(?:www\.)?paypal\.(?:me|com\/paypalme)\/([A-Za-z0-9]{1,20})\/?$/i.exec((load('pq-paypal')||'').trim());return m&&`https://paypal.me/${m[1]}`};
+const paypal=p=>{let t=(load('pq-paypal')||'').trim();const m=/^(?:https:\/\/)?(?:www\.)?paypal\.(?:me|com\/paypalme)\/([A-Za-z0-9]{1,20})\/?$/i.exec(t);
+ if(m)return `https://paypal.me/${m[1]}`+(p?`/${p.amount}USD`:'');
+ if(t.startsWith('https://www.paypal.com/cgi-bin/webscr?'))t=new URL(t).searchParams.get('business')||'';
+ return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(t)?`https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(t)}&currency_code=USD`+(p?`&amount=${p.amount}&item_name=${encodeURIComponent(p.what||'Payment')}`:''):null};
 const message=p=>{const t=today(),w=p.due>t?`is due on ${nice(p.due)}`:p.due==t?'is due today':`was due on ${nice(p.due)}`;
- return `Hi ${p.who}, ${shown(p)}${p.what?` for ${p.what}`:''} ${w}.`+(paypal()&&p.currency=='USD'?`\nPay with PayPal: ${paypal()}/${p.amount}USD`:'')+(p.due<=t?'\nIf you have already paid, thank you, and please ignore this.':'')};
+ return `Hi ${p.who}, ${shown(p)}${p.what?` for ${p.what}`:''} ${w}.`+(paypal()&&p.currency=='USD'?`\nPay with PayPal: ${paypal(p)}`:'')+(p.due<=t?'\nIf you have already paid, thank you, and please ignore this.':'')};
 let hush;const say=(t,bad)=>{clearTimeout(hush);hush=setTimeout(()=>{$('msg').textContent=''},bad?12000:6000);$('msg').textContent=t;$('msg').className=bad?'bad':''};
 // The issue text matches the form in the payment-queue repository, so its automation reads both the same way.
 const body=p=>[['Who',p.who],['What is it for',p.what||'_No response_'],['Amount',p.amount],['Currency',p.currency=='ZAR'?'Rand (paid another way)':'US dollars (PayPal)'],['Due date',p.due],['Repeat',p.repeat=='monthly'?'Every month':'Once']].map(([k,v])=>`### ${k}\n\n${v}`).join('\n\n');
@@ -122,7 +125,7 @@ $('add').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim().repl
  if(!PLAIN.test(v('who'))||(v('what')&&!PLAIN.test(v('what'))))return say("Use only letters, numbers and simple punctuation like . , ' & ( ) / + -",1);
  if(!/^\d{1,9}(\.\d{1,2})?$/.test(a)||!(a>0))return say('Write the amount like 25.00',1);
  if(await act(()=>store().add({who:v('who'),what:v('what'),amount:Number(a).toFixed(2),currency:v('currency'),due:v('due'),repeat:v('repeat')}),`Added ${v('who')}. Press Copy message to get the text to send.`)){for(const i of['who','what','amount'])$(i).value='';later(true)}};
-$('ppsave').onclick=()=>{const old=load('pq-paypal');save('pq-paypal',$('pp').value.trim());if($('pp').value.trim()&&!paypal()){save('pq-paypal',old);return say('That is not a PayPal.Me link. It should look like https://paypal.me/yourname',1)}say(paypal()?'PayPal link saved in this browser.':'PayPal link removed.');show().catch(()=>{})};
+$('ppsave').onclick=()=>{const old=load('pq-paypal');save('pq-paypal',$('pp').value.trim());if($('pp').value.trim()&&!paypal()){save('pq-paypal',old);return say('That is not a PayPal email or PayPal link.',1)}say(paypal()?'PayPal saved in this browser.':'PayPal removed.');show().catch(()=>{})};
 $('join').onclick=async()=>{const k=$('key').value.trim();if(!k)return say('Paste your GitHub key first.',1);key=k;if(await act(()=>{},'Connected. These are your real payments.')){$('key').value='';box($('keep').checked?localStorage:sessionStorage,'pq-key',k);$('cx').open=false}else{key=null;show()}};
 $('leave').onclick=()=>{key=null;clearTimeout(timer);save('pq-key',null);box(sessionStorage,'pq-key',null);act(()=>{},'Disconnected. The key is removed from this browser. To cancel it fully, delete it on GitHub too.')};
 $('re').onclick=()=>act(()=>{},'Up to date.');
