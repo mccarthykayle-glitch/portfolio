@@ -1,11 +1,12 @@
 # Copilot instructions
 
-This repository is Kayle McCarthy's personal portfolio website: one static page.
+This repository is Kayle McCarthy's personal portfolio website: one static page, plus a demo page.
 
 ## Layout
 
 - `index.html`: the whole site in one self-contained file. The CSS is in the `<style>` block and a short script at the end draws the town in the hero illustration.
 - The two project screenshots (JPEG, 1200 x 750) and the font (WOFF2) are embedded as long base64 `data:` strings. Never edit, shorten or reformat those strings. To replace an image, encode the new file with a script.
+- `late-bloom.html`: a built demo of the Late Bloom lessons. It is generated, so do not edit it by hand.
 - `kayle-mccarthy-cv.pdf`: the CV that the site links to. Keep its facts in step with the page.
 - `.github/workflows/publish.yml`: checks links, then publishes to GitHub Pages on every commit to `main`.
 - `.github/check_site.py`: stops the publish if a section link or linked file is missing.

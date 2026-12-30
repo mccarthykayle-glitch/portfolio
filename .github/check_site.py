@@ -20,7 +20,7 @@ Page().feed((site / "index.html").read_text(encoding="utf-8"))
 bad = [
     link for link in links
     if (link.startswith("#") and link[1:] not in ids)
-    or (not link.startswith(("#", "https://", "data:")) and not (site / link).is_file())
+    or (not link.startswith(("#", "https://", "mailto:", "data:")) and not (site / link).is_file())
 ]
 if bad:
     sys.exit("Broken links: " + ", ".join(link[:80] for link in bad))
