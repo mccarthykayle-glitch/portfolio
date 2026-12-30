@@ -11,3 +11,7 @@ Open `index.html` in a browser, or run `python3 -m http.server 8000` and go to h
 Open this repository in VS Code with GitHub Copilot turned on, then describe the change in Copilot Chat. For example: "Add a new project after Late Bloom, using the same layout."
 
 Copilot reads `.github/copilot-instructions.md` for how the site is built and what it should not change.
+
+## Publish it
+
+Every commit to `main` is checked and published to https://mccarthykayle-glitch.github.io/portfolio/ by GitHub Actions. This needs a public repository, with **Settings > Pages > Source** set to **GitHub Actions**.
